@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GST 111 CBT (HARD) - Communication in English</title>
+<style>
+  :root{
+    --bg:#070b14;
+    --card:#0e1627;
+    --card2:#0b1220;
+    --line:#1f2a44;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --good:#22c55e;
+    --bad:#ef4444;
+    --warn:#f59e0b;
+    --blue:#60a5fa;
+    --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 10% 0%, #0b1b3a 0%, rgba(0,0,0,0) 60%),
+                radial-gradient(1200px 700px at 90% 10%, #2b1246 0%, rgba(0,0,0,0) 60%),
+                var(--bg);
+    color:var(--text);
+    min-height:100vh;
+  }
+  .wrap{
+    width:min(1150px, 96vw);
+    margin:0 auto;
+    padding:18px 0 30px;
+  }
+  .topbar{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background: rgba(14,22,39,.75);
+    backdrop-filter: blur(8px);
+  }
+  .title{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .title h1{
+    margin:0;
+    font-size:16px;
+    letter-spacing:.3px;
+  }
+  .title .sub{
+    color:var(--muted);
+    font-size:12px;
+  }
+  .timer{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background: rgba(0,0,0,.25);
+    font-weight:800;
+  }
+  .timer small{color:var(--muted); font-weight:700}
+  .grid{
+    display:grid;
+    grid-template-columns: 1.2fr .55fr;
+    gap:14px;
+    margin-top:14px;
+  }
+  @media (max-width: 980px){
+    .grid{grid-template-columns:1fr}
+  }
+  .panel{
+    border:1px solid var(--line);
+    border-radius:18px;
+    background: rgba(14,22,39,.75);
+    backdrop-filter: blur(8px);
+    overflow:hidden;
+  }
+  .panel .head{
+    padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    background: rgba(0,0,0,.12);
+  }
+  .badge{
+    font-size:12px;
+    color:#07140c;
+    background: linear-gradient(135deg, #22c55e, #60a5fa);
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:900;
+  }
+  .content{padding:16px}
+  .qno{
+    font-weight:900;
+    color: #c7d2fe;
+    font-size:13px;
+    margin-bottom:10px;
+  }
+  .qtext{
+    font-size:15px;
+    line-height:1.55;
+    margin:0 0 14px 0;
+  }
+  .options{
+    display:grid;
+    gap:10px;
+  }
+  .opt{
+    border:1px solid rgba(255,255,255,.08);
+    background: rgba(0,0,0,.20);
+    border-radius:16px;
+    padding:12px 12px;
+    display:flex;
+    gap:10px;
+    cursor:pointer;
+    transition: transform .06s ease, border-color .2s ease, background .2s ease;
+    user-select:none;
+  }
+  .opt:hover{
+    border-color: rgba(96,165,250,.35);
+    transform: translateY(-1px);
+  }
+  .opt .key{
+    min-width:28px;
+    height:28px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.04);
+    font-weight:900;
+    color:#dbeafe;
+  }
+  .opt .txt{
+    color: #e5e7eb;
+    line-height:1.45;
+    font-size:14px;
+  }
+  .opt.selected{
+    border-color: rgba(34,197,94,.45);
+    background: rgba(34,197,94,.08);
+  }
+  .opt input{display:none}
+  .controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .btn{
+    border:none;
+    cursor:pointer;
+    padding:12px 14px;
+    border-radius:16px;
+    font-weight:900;
+    color:#0b1220;
+    background: #e5e7eb;
+  }
+  .btn.secondary{
+    background: rgba(255,255,255,.08);
+    color: var(--text);
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .btn.warn{
+    background: rgba(245,158,11,.95);
+    color:#1b1202;
+  }
+  .btn.good{
+    background: rgba(34,197,94,.95);
+    color:#07140c;
+  }
+  .btn.bad{
+    background: rgba(239,68,68,.95);
+    color:#1a0606;
+  }
+  .btn:active{transform:scale(.99)}
+  .side{
+    padding:14px;
+  }
+  .meta{
+    display:grid;
+    gap:10px;
+  }
+  .chiprow{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(0,0,0,.18);
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:12px;
+    color:var(--muted);
+    font-weight:800;
+  }
+  .chip b{color:var(--text)}
+  .navgrid{
+    margin-top:12px;
+    display:grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap:8px;
+  }
+  @media (max-width: 980px){
+    .navgrid{grid-template-columns: repeat(10, 1fr);}
+  }
+  .nbtn{
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(0,0,0,.18);
+    color:var(--text);
+    border-radius:12px;
+    padding:10px 0;
+    font-weight:900;
+    cursor:pointer;
+    transition:.15s ease;
+  }
+  .nbtn:hover{border-color: rgba(96,165,250,.35)}
+  .nbtn.active{
+    border-color: rgba(96,165,250,.55);
+    background: rgba(96,165,250,.12);
+  }
+  .nbtn.answered{
+    border-color: rgba(34,197,94,.55);
+    background: rgba(34,197,94,.10);
+  }
+  .nbtn.review{
+    border-color: rgba(245,158,11,.65);
+    background: rgba(245,158,11,.12);
+  }
+  .footerNote{
+    margin-top:12px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.4;
+  }
+
+  /* Start screen */
+  .start{
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:20px;
+  }
+  .startCard{
+    width:min(760px, 96vw);
+    border:1px solid var(--line);
+    border-radius:20px;
+    background: rgba(14,22,39,.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    overflow:hidden;
+  }
+  .startCard .top{
+    padding:18px 18px 10px;
+    border-bottom:1px solid var(--line);
+    background: rgba(0,0,0,.12);
+  }
+  .startCard h2{margin:0; font-size:18px}
+  .startCard p{margin:8px 0 0; color:var(--muted); line-height:1.5}
+  .form{
+    padding:18px;
+    display:grid;
+    gap:12px;
+  }
+  .row{
+    display:grid;
+    gap:8px;
+  }
+  label{font-size:12px; color:var(--muted); font-weight:800}
+  input{
+    padding:12px 12px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.20);
+    color: var(--text);
+    outline:none;
+    font-weight:800;
+  }
+  input:focus{border-color: rgba(96,165,250,.45)}
+  .startActions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+  .startBtn{
+    flex:1;
+    min-width:180px;
+    border:none;
+    cursor:pointer;
+    padding:14px 16px;
+    border-radius:18px;
+    font-weight:1000;
+    background: linear-gradient(135deg, #22c55e, #60a5fa);
+    color:#07140c;
+    font-size:15px;
+  }
+  .startBtn:active{transform:scale(.99)}
+  .ghostBtn{
+    flex:1;
+    min-width:180px;
+    border:1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.18);
+    color: var(--text);
+    padding:14px 16px;
+    border-radius:18px;
+    cursor:pointer;
+    font-weight:900;
+  }
+  .ghostBtn:active{transform:scale(.99)}
+  .warnText{color:#fbbf24; font-weight:900}
+  .result{
+    padding:18px;
+  }
+  .scoreBox{
+    border:1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.18);
+    border-radius:18px;
+    padding:14px;
+    display:grid;
+    gap:10px;
+  }
+  .scoreLine{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-weight:900;
+  }
+  .scoreLine span{color:var(--muted); font-weight:800}
+  .reviewList{
+    margin-top:14px;
+    display:grid;
+    gap:10px;
+  }
+  details{
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(0,0,0,.16);
+    border-radius:16px;
+    padding:10px 12px;
+  }
+  summary{
+    cursor:pointer;
+    font-weight:1000;
+    color:#dbeafe;
+  }
+  .ans{
+    margin-top:10px;
+    color:var(--muted);
+    line-height:1.55;
+    font-size:13px;
+  }
+  .ans b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div id="startScreen" class="start">
+  <div class="startCard">
+    <div class="top">
+      <h2>📘 GST 111 CBT (HARD MODE)</h2>
+      <p>
+        Communication in English. 100 questions. Tough vocabulary, grammar traps, comprehension logic, registers, concord,
+        ambiguity, paraphrase, and exam-style corrections.
+      </p>
+      <p class="warnText">Time is strict. Try not to pause 😈</p>
+    </div>
+
+    <div class="form">
+      <div class="row">
+        <label>Full Name</label>
+        <input id="fullName" placeholder="e.g. JÜST FX" />
+      </div>
+      <div class="row">
+        <label>Matric / Reg No (optional)</label>
+        <input id="regNo" placeholder="e.g. LASU..."/>
+      </div>
+      <div class="row">
+        <label>Time (minutes)</label>
+        <input id="timeMin" type="number" value="60" min="10" max="180"/>
+      </div>
+
+      <div class="startActions">
+        <button class="startBtn" onclick="startExam()">▶ Start CBT</button>
+        <button class="ghostBtn" onclick="loadDemo()">Use Demo Details</button>
+      </div>
+
+      <div class="footerNote">
+        Tip: Use the question grid to jump. Mark tough ones for review.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="examScreen" style="display:none;">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <h1>GST 111 CBT (Communication in English) • HARD</h1>
+        <div class="sub" id="candidateLine">Candidate: —</div>
+      </div>
+      <div class="timer">
+        <small>Time Left</small>
+        <div id="timeLeft">--:--</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="head">
+          <div style="font-weight:1000;">Question</div>
+          <div class="badge" id="progressBadge">1 / 100</div>
+        </div>
+        <div class="content">
+          <div class="qno" id="qNo">Q1</div>
+          <p class="qtext" id="qText">...</p>
+
+          <div class="options" id="options"></div>
+
+          <div class="controls">
+            <button class="btn secondary" onclick="prevQ()">⟵ Previous</button>
+            <button class="btn secondary" onclick="toggleReview()">⚑ Mark / Unmark</button>
+            <button class="btn" onclick="clearAnswer()">✖ Clear</button>
+            <button class="btn good" onclick="nextQ()">Next ⟶</button>
+            <button class="btn bad" onclick="submitExam()">Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="head">
+          <div style="font-weight:1000;">Navigation</div>
+          <div class="badge">JAMB Style</div>
+        </div>
+        <div class="side">
+          <div class="meta">
+            <div class="chiprow">
+              <div class="chip">Answered: <b id="answeredCount">0</b></div>
+              <div class="chip">Review: <b id="reviewCount">0</b></div>
+              <div class="chip">Remaining: <b id="remainingCount">100</b></div>
+            </div>
+            <div class="navgrid" id="navGrid"></div>
+            <div class="footerNote">
+              Green = answered • Yellow = marked • Blue = current.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px;">
+      <div class="head">
+        <div style="font-weight:1000;">Instructions</div>
+        <div class="badge">Read Carefully</div>
+      </div>
+      <div class="content" style="color:var(--muted); line-height:1.6; font-size:13px;">
+        • This CBT is intentionally difficult. Many questions contain traps similar to WAEC/NECO/JAMB style.<br/>
+        • Choose the best answer. Some options are close; pick the most grammatically correct and context-appropriate.<br/>
+        • After submission, you will see score + corrections for every question.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="resultScreen" style="display:none;">
+  <div class="start">
+    <div class="startCard">
+      <div class="top">
+        <h2>✅ CBT Result</h2>
+        <p id="resultLine">...</p>
+      </div>
+      <div class="result">
+        <div class="scoreBox">
+          <div class="scoreLine"><span>Total Questions</span> <b id="rTotal">100</b></div>
+          <div class="scoreLine"><span>Correct</span> <b id="rCorrect">0</b></div>
+          <div class="scoreLine"><span>Wrong</span> <b id="rWrong">0</b></div>
+          <div class="scoreLine"><span>Score</span> <b id="rScore">0%</b></div>
+          <div class="scoreLine"><span>Marked for Review</span> <b id="rMarked">0</b></div>
+        </div>
+
+        <div class="startActions" style="margin-top:14px;">
+          <button class="startBtn" onclick="restart()">↻ Restart CBT</button>
+          <button class="ghostBtn" onclick="showCorrections()">View Corrections</button>
+        </div>
+
+        <div id="corrections" style="display:none;">
+          <div class="reviewList" id="reviewList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   GST 111 (HARD) Question Bank
+   ========================= */
+const questions = [
+  // Grammar + Concord + Tenses + Modals
+  {q:"Neither the chairman nor the members ______ present when the motion was passed.", o:["was","were","is","has been"], a:1, e:"With 'neither...nor', the verb agrees with the nearer subject. 'Members' is plural, so 'were'."},
+  {q:"If she ______ earlier, she would have met the Dean before he left.", o:["arrives","arrived","had arrived","would arrive"], a:2, e:"Third conditional: If + past perfect, would have + past participle."},
+  {q:"The committee recommended that the report ______ immediately.", o:["is submitted","was submitted","be submitted","submitted"], a:2, e:"After 'recommend that', the mandative subjunctive uses base verb: 'be submitted'."},
+  {q:"Hardly ______ the lecture begin when the lights went out.", o:["did","had","has","was"], a:0, e:"Inversion after 'hardly': 'Hardly did the lecture begin...'"},
+  {q:"It is high time the students ______ more serious about deadlines.", o:["are","were","be","will be"], a:1, e:"'It is high time' takes past form: 'were'."},
+  {q:"No sooner had we reached the venue ______ the programme started.", o:["than","when","that","while"], a:0, e:"Fixed pair: 'No sooner... than'."},
+  {q:"The principal, as well as his deputies, ______ expected to attend.", o:["are","were","is","have"], a:2, e:"'As well as' does not change agreement; principal is singular → 'is'."},
+  {q:"Each of the applicants ______ to submit two passport photographs.", o:["are required","were required","is required","have required"], a:2, e:"'Each' is singular → 'is required'."},
+  {q:"The number of students in the hall ______ increasing every year.", o:["are","were","is","have"], a:2, e:"'The number of' is singular → 'is'."},
+  {q:"A number of students ______ absent today.", o:["is","was","are","has"], a:2, e:"'A number of' means many → plural verb 'are'."},
+  {q:"He insisted that the letter ______ typed before noon.", o:["is","was","be","being"], a:2, e:"Mandative subjunctive again: 'be typed'."},
+  {q:"I wish I ______ the courage to speak up during the meeting.", o:["have","had","will have","am having"], a:1, e:"Wish about present situation: use past form 'had'."},
+  {q:"The man with his sons ______ gone to the farm.", o:["have","are","has","were"], a:2, e:"Main subject is singular 'man' → 'has gone'."},
+  {q:"By this time next week, we ______ the first semester exams.", o:["finish","will finish","will have finished","have finished"], a:2, e:"Future perfect: by + future time → 'will have finished'."},
+  {q:"She speaks English as if she ______ in London.", o:["lives","lived","has lived","will live"], a:1, e:"Unreal comparison 'as if' often uses past form: 'lived'."},
+
+  // Diction + Register + Idioms
+  {q:"Choose the option closest in meaning to: 'The lecturer's remarks were rather equivocal.'", o:["clear","ambiguous","rude","irrelevant"], a:1, e:"Equivocal means ambiguous or open to more than one interpretation."},
+  {q:"Choose the best completion: 'The manager was ______ with the staff's excuses.'", o:["tolerant","fed up","enamoured","in doubt"], a:1, e:"'Fed up with' is the natural idiom meaning tired of."},
+  {q:"Which sentence is most appropriate in a formal letter?", o:["I wanna know why you did that.","Kindly explain the reasons for your action.","Why did you do that?","You should explain yourself now."], a:1, e:"Formal register requires polite and conventional phrasing."},
+  {q:"Select the correct idiom: 'He finally decided to ______ and apologise.'", o:["bite the bullet","bite the apple","eat the bullet","chew the bullet"], a:0, e:"'Bite the bullet' means face something difficult bravely."},
+  {q:"The phrase 'a red herring' refers to ______.", o:["a dangerous plan","a distraction from the main issue","a sign of victory","a secret agreement"], a:1, e:"A red herring diverts attention away from the real matter."},
+
+  // Punctuation + Mechanics
+  {q:"Choose the correctly punctuated sentence.", o:[
+    "However, the students refused to leave the hall.",
+    "However the students refused to leave, the hall.",
+    "However the students refused, to leave the hall.",
+    "However; the students refused to leave the hall."
+  ], a:0, e:"Introductory adverb 'However' is followed by a comma."},
+  {q:"Select the sentence with correct apostrophe use.", o:[
+    "The students' union elected it's president.",
+    "The student's union elected its president.",
+    "The students' union elected its president.",
+    "The students union elected it's president."
+  ], a:2, e:"'Students' union' is possessive plural; 'its' has no apostrophe."},
+  {q:"Which option is correctly capitalised?", o:[
+    "The Vice Chancellor addressed the students.",
+    "The vice chancellor addressed the students.",
+    "The Vice chancellor addressed the Students.",
+    "The vice Chancellor addressed the Students."
+  ], a:1, e:"As a general title, not used with a name, it is lower-case: 'vice chancellor'."},
+
+  // Lexis: synonyms/antonyms (hard)
+  {q:"Choose the word nearest in meaning to 'laconic'.", o:["talkative","brief","careless","loud"], a:1, e:"Laconic means using very few words."},
+  {q:"Choose the word opposite in meaning to 'obdurate'.", o:["stubborn","flexible","harsh","silent"], a:1, e:"Obdurate means stubborn; opposite is flexible/amenable."},
+  {q:"Choose the word nearest in meaning to 'ubiquitous'.", o:["rare","everywhere","uncertain","ancient"], a:1, e:"Ubiquitous means present everywhere."},
+  {q:"Choose the word opposite in meaning to 'prolific'.", o:["productive","fruitful","barren","active"], a:2, e:"Prolific = producing much; opposite is barren."},
+  {q:"Choose the word nearest in meaning to 'censure'.", o:["praise","criticise","ignore","approve"], a:1, e:"Censure means express severe disapproval."},
+
+  // Concord + Pronoun reference
+  {q:"Choose the best sentence.", o:[
+    "Every student must submit their assignment.",
+    "Every student must submit his or her assignment.",
+    "Every student must submit assignments.",
+    "Every student must submit his assignment and her assignment."
+  ], a:1, e:"Traditional strict concord: 'Every student' singular → 'his or her'."},
+  {q:"The students complained that the timetable was unfair, and this annoyed ______.", o:["we","us","ours","ourselves"], a:1, e:"Object pronoun needed: 'annoyed us'."},
+  {q:"Choose the sentence without pronoun ambiguity.", o:[
+    "When James met John, he was angry.",
+    "James met John angrily.",
+    "James met John, and James was angry.",
+    "When James met John, he greeted him."
+  ], a:2, e:"Option C removes unclear pronoun reference."},
+
+  // Figures of speech
+  {q:"Identify the figure of speech: 'The wind whispered through the trees.'", o:["Hyperbole","Personification","Irony","Metaphor"], a:1, e:"Non-human wind given human action → personification."},
+  {q:"Identify the figure of speech: 'I have told you a million times.'", o:["Metaphor","Oxymoron","Hyperbole","Synecdoche"], a:2, e:"Exaggeration for emphasis → hyperbole."},
+  {q:"Identify the figure of speech: 'The pen is mightier than the sword.'", o:["Metonymy","Paradox","Alliteration","Litotes"], a:0, e:"Pen (writing) stands for ideas; sword stands for force → metonymy."},
+
+  // Sentence transformation (hard)
+  {q:"Select the best passive form: 'They will have completed the project by Friday.'", o:[
+    "The project will have completed by Friday.",
+    "The project will have been completed by Friday.",
+    "The project would have been completed by Friday.",
+    "The project has been completed by Friday."
+  ], a:1, e:"Future perfect passive: will have been + past participle."},
+  {q:"Choose the correct reported speech: He said, 'I am writing the test now.'", o:[
+    "He said he was writing the test then.",
+    "He said he is writing the test now.",
+    "He said he had written the test now.",
+    "He said he wrote the test then."
+  ], a:0, e:"Backshift: am writing → was writing; now → then."},
+  {q:"Choose the best correction: 'The reason why he failed is because he was careless.'", o:[
+    "The reason why he failed is because he was careless.",
+    "The reason he failed is because he was careless.",
+    "The reason why he failed is that he was careless.",
+    "The reason why he failed is since he was careless."
+  ], a:2, e:"Best structure: 'The reason... is that...' not 'is because'."},
+
+  // Ambiguity
+  {q:"Which sentence is ambiguous?", o:[
+    "The boy kicked the ball.",
+    "I saw the man with a telescope.",
+    "The lecturer arrived late.",
+    "The students were noisy."
+  ], a:1, e:"Could mean: I used a telescope OR the man had a telescope."},
+
+  // Comprehension logic mini
+  {q:"Choose the best inference: 'Although he was exhausted, he continued reading.'", o:[
+    "He stopped reading because he was exhausted.",
+    "He continued reading despite being exhausted.",
+    "He was not exhausted.",
+    "He read only when he was exhausted."
+  ], a:1, e:"Although indicates contrast: continued despite exhaustion."},
+
+  // More tough grammar
+  {q:"Choose the best option: 'He is one of the students who ______ always punctual.'", o:["is","was","are","has been"], a:2, e:"Relative clause refers to 'students' plural → 'are'."},
+  {q:"Choose the correct form: 'The data ______ unreliable.'", o:["is","are","were","be"], a:0, e:"In modern academic usage, 'data' is often treated as a mass noun → 'is'."},
+  {q:"Choose the correct sentence.", o:[
+    "He discussed about the issue.",
+    "He discussed the issue.",
+    "He discussed on the issue.",
+    "He discussed of the issue."
+  ], a:1, e:"'Discuss' takes a direct object: discuss the issue."},
+  {q:"Choose the correct sentence.", o:[
+    "She emphasised on the importance of reading.",
+    "She emphasised the importance of reading.",
+    "She emphasised about the importance of reading.",
+    "She emphasised for the importance of reading."
+  ], a:1, e:"'Emphasise' is transitive: emphasise the importance."},
+  {q:"Choose the correct sentence.", o:[
+    "He is capable to do it.",
+    "He is capable of doing it.",
+    "He is capable for doing it.",
+    "He is capable in do it."
+  ], a:1, e:"Correct collocation: capable of + gerund."},
+  {q:"Choose the correct sentence.", o:[
+    "I look forward to see you.",
+    "I look forward to seeing you.",
+    "I look forward for seeing you.",
+    "I look forward seeing you."
+  ], a:1, e:"'Look forward to' takes gerund: seeing."},
+  {q:"Choose the correct sentence.", o:[
+    "The meeting was postponed to next week.",
+    "The meeting was postponed till next week.",
+    "The meeting was postponed for next week.",
+    "The meeting was postponed at next week."
+  ], a:0, e:"Standard: postponed to next week."},
+
+  // Vocabulary nuance
+  {q:"Choose the best word: 'The speaker's argument was ______; it contained a hidden contradiction.'", o:["coherent","fallacious","opaque","succinct"], a:1, e:"Fallacious means based on a mistaken belief or flawed reasoning."},
+  {q:"Choose the best word: 'His apology sounded ______, as if he did not mean it.'", o:["sincere","glib","cordial","fervent"], a:1, e:"Glib can mean insincerely fluent."},
+  {q:"Choose the best word: 'The policy was criticised for its ______; it did not specify who would benefit.'", o:["precision","vagueness","brevity","urgency"], a:1, e:"Vagueness = lack of clarity."},
+
+  // Error identification style
+  {q:"Choose the sentence that is grammatically correct.", o:[
+    "She did not knew the answer.",
+    "She did not know the answer.",
+    "She did not known the answer.",
+    "She did not knowing the answer."
+  ], a:1, e:"After 'did not', base form is used: know."},
+  {q:"Choose the correct sentence.", o:[
+    "He is more taller than his brother.",
+    "He is taller than his brother.",
+    "He is tallest than his brother.",
+    "He is more tall than his brother."
+  ], a:1, e:"No double comparative: taller, not more taller."},
+  {q:"Choose the correct sentence.", o:[
+    "The news are good.",
+    "The news were good.",
+    "The news is good.",
+    "The news have been good."
+  ], a:2, e:"News is uncountable → singular verb."},
+  {q:"Choose the correct sentence.", o:[
+    "Mathematics are difficult.",
+    "Mathematics is difficult.",
+    "Mathematics were difficult.",
+    "Mathematics have difficult."
+  ], a:1, e:"Mathematics as a subject is singular."},
+
+  // Clauses
+  {q:"Choose the best option: 'He left early ______ he could avoid traffic.'", o:["so that","because","despite","unless"], a:0, e:"Purpose clause: so that."},
+  {q:"Choose the best option: 'She studied hard; ______, she failed the test.'", o:["therefore","nevertheless","because","as"], a:1, e:"Contrast: nevertheless."},
+
+  // Paraphrase
+  {q:"Choose the closest meaning: 'He is not without intelligence.'", o:["He is stupid.","He is intelligent.","He is not very intelligent.","He is a genius."], a:1, e:"Litotes: not without = has."},
+  {q:"Choose the closest meaning: 'Scarcely had I arrived when he left.'", o:["I arrived before he left.","I arrived after he left.","As soon as I arrived, he left.","He left long after I arrived."], a:2, e:"Scarcely... when = immediately."},
+
+  // Communication concepts
+  {q:"In communication, the term 'feedback' refers to ______.", o:[
+    "the sender's initial message",
+    "the receiver's response to the message",
+    "noise in the channel",
+    "the medium used"
+  ], a:1, e:"Feedback is the receiver's response that shows message understanding."},
+  {q:"'Noise' in the communication process means ______.", o:[
+    "only loud sounds",
+    "anything that distorts the message",
+    "a speech delivered in a hall",
+    "the tone of voice"
+  ], a:1, e:"Noise includes physical, psychological, semantic barriers."},
+  {q:"A memo is best described as ______.", o:[
+    "an informal internal message in an organisation",
+    "a formal letter to an external body",
+    "a newspaper report",
+    "a legal contract"
+  ], a:0, e:"Memo = internal organisational communication."},
+  {q:"The most suitable medium for an urgent official announcement to all students is ______.", o:[
+    "a personal diary entry",
+    "a notice board + official email/SMS",
+    "a private whisper",
+    "a long novel"
+  ], a:1, e:"Urgent mass communication needs fast and official channels."},
+
+  // Add more to reach 100
+];
+
+// We need exactly 100. We'll programmatically add tough mixed items.
+const extra = [
+  ["Choose the best option: 'He has been here ______ two hours.'", ["since","for","during","from"], 1, "Duration → for."],
+  ["Choose the best option: 'He has been here ______ 2 p.m.'", ["since","for","during","from"], 0, "Point in time → since."],
+  ["Choose the correct sentence.", ["The furniture are expensive.","The furniture is expensive.","The furnitures are expensive.","The furniture were expensive."], 1, "Furniture is uncountable."],
+  ["Choose the correct sentence.", ["She gave me an advice.","She gave me advices.","She gave me some advice.","She gave me an advices."], 2, "Advice is uncountable; use 'some advice'."],
+  ["Choose the correct sentence.", ["The police is here.","The police are here.","The police was here.","The police has here."], 1, "Police is plural in meaning."],
+  ["Choose the correct sentence.", ["The cattle is grazing.","The cattle are grazing.","The cattle was grazing.","The cattles are grazing."], 1, "Cattle is plural in meaning."],
+  ["Choose the correct sentence.", ["He is married with a doctor.","He is married to a doctor.","He is married for a doctor.","He is married at a doctor."], 1, "Married to."],
+  ["Choose the correct sentence.", ["She is good in English.","She is good at English.","She is good on English.","She is good for English."], 1, "Good at."],
+  ["Choose the correct sentence.", ["He is angry on me.","He is angry at me.","He is angry with me.","Both B and C"], 3, "Angry at (thing) / with (person)."],
+  ["Choose the correct sentence.", ["He accused me for stealing.","He accused me of stealing.","He accused me on stealing.","He accused me to steal."], 1, "Accuse of."],
+  ["Choose the correct sentence.", ["I prefer tea than coffee.","I prefer tea to coffee.","I prefer tea over than coffee.","I prefer tea with coffee."], 1, "Prefer A to B."],
+  ["Choose the correct sentence.", ["She is senior than me.","She is senior to me.","She is senior from me.","She is senior with me."], 1, "Senior to."],
+  ["Choose the correct sentence.", ["He is married since 2020.","He has been married since 2020.","He is being married since 2020.","He was married since 2020."], 1, "Present perfect for state since."],
+  ["Choose the correct sentence.", ["I have been knowing him.","I have known him.","I have knew him.","I have been known him."], 1, "Stative verb: known."],
+  ["Choose the best correction: 'More better' is ______.", ["acceptable","incorrect","formal","American"], 1, "Double comparative is wrong."],
+  ["Choose the best option: 'She is the ______ of the two.'", ["better","best","more best","good"], 0, "Comparative with two: better."],
+  ["Choose the best option: 'This is the ______ solution.'", ["better","best","most better","more best"], 1, "Superlative: best."],
+  ["Choose the correct option: 'He is ______ honest man.'", ["a","an","the","no article"], 1, "Honest begins with vowel sound."],
+  ["Choose the correct option: 'She bought ______ umbrella.'", ["a","an","the","no article"], 1, "Umbrella begins with vowel sound."],
+  ["Choose the correct option: 'He is ______ university student.'", ["a","an","the","no article"], 0, "University begins with 'you' sound."],
+  ["Choose the correct option: 'They travelled by ______ air.'", ["an","the","a","no article"], 3, "By air, by sea: no article."],
+  ["Choose the correct sentence.", ["He requested for a pen.","He requested a pen.","He requested about a pen.","He requested on a pen."], 1, "Request takes direct object."],
+  ["Choose the correct sentence.", ["She emphasised on that point.","She emphasised that point.","She emphasised about that point.","She emphasised for that point."], 1, "Emphasise is transitive."],
+  ["Choose the best option: 'The teacher prevented the students ______ cheating.'", ["from","to","for","with"], 0, "Prevent from."],
+  ["Choose the best option: 'He succeeded ______ passing the exam.'", ["in","on","at","for"], 0, "Succeed in."],
+  ["Choose the best option: 'She insisted ______ paying.'", ["in","on","at","for"], 1, "Insist on."],
+  ["Choose the best option: 'He apologised ______ being late.'", ["for","about","on","with"], 0, "Apologise for."],
+  ["Choose the best option: 'They congratulated him ______ his success.'", ["for","on","about","with"], 1, "Congratulate on."],
+  ["Choose the best option: 'The matter is under ______.'", ["investigate","investigation","investigations","investigating"], 1, "Correct noun form: investigation."],
+  ["Choose the best option: 'He is looking forward ______ the holiday.'", ["to","for","at","on"], 0, "Look forward to."],
+  ["Choose the best option: 'He is accustomed ______ waking early.'", ["to","for","at","on"], 0, "Accustomed to."],
+  ["Choose the best option: 'He is used ______ waking early.'", ["to","for","at","on"], 0, "Used to + gerund."],
+  ["Choose the best option: 'The lecturer is familiar ______ the topic.'", ["to","with","at","on"], 1, "Familiar with."],
+  ["Choose the best option: 'This book belongs ______ me.'", ["to","for","with","at"], 0, "Belong to."],
+  ["Choose the best option: 'He is responsible ______ the project.'", ["for","of","to","with"], 0, "Responsible for."],
+  ["Choose the best option: 'He is guilty ______ theft.'", ["of","for","to","with"], 0, "Guilty of."],
+  ["Choose the best option: 'She is afraid ______ snakes.'", ["of","for","to","with"], 0, "Afraid of."],
+  ["Choose the best option: 'He is proud ______ his son.'", ["of","for","to","with"], 0, "Proud of."],
+  ["Choose the best option: 'He is interested ______ music.'", ["in","on","at","for"], 0, "Interested in."],
+  ["Choose the best option: 'She is good ______ mathematics.'", ["in","at","on","for"], 1, "Good at."],
+  ["Choose the best option: 'He is keen ______ learning.'", ["on","in","at","for"], 0, "Keen on."],
+  ["Choose the best option: 'He is addicted ______ gambling.'", ["to","for","with","on"], 0, "Addicted to."],
+  ["Choose the best option: 'He is engaged ______ a teacher.'", ["to","with","for","at"], 0, "Engaged to."],
+  ["Choose the best option: 'She is married ______ him.'", ["to","with","for","at"], 0, "Married to."],
+  ["Choose the best option: 'He is different ______ his brother.'", ["from","to","with","at"], 0, "Different from (standard)."],
+  ["Choose the best option: 'The students protested ______ the new policy.'", ["against","on","at","for"], 0, "Protest against."],
+  ["Choose the best option: 'He complained ______ the noise.'", ["about","for","to","with"], 0, "Complain about."],
+  ["Choose the best option: 'She objected ______ the proposal.'", ["to","for","at","with"], 0, "Object to."],
+  ["Choose the best option: 'The man was charged ______ robbery.'", ["with","for","to","about"], 0, "Charged with."],
+  ["Choose the best option: 'He was convicted ______ murder.'", ["of","for","to","with"], 0, "Convicted of."],
+  ["Choose the best option: 'He was acquitted ______ the charge.'", ["of","for","to","with"], 0, "Acquitted of."],
+  ["Choose the best option: 'The lecturer hinted ______ a surprise test.'", ["at","on","to","with"], 0, "Hint at."],
+  ["Choose the best option: 'He is suffering ______ malaria.'", ["from","of","to","with"], 0, "Suffer from."],
+  ["Choose the best option: 'He died ______ cancer.'", ["of","from","to","with"], 0, "Die of (common)."],
+  ["Choose the best option: 'She died ______ injuries.'", ["of","from","to","with"], 1, "Die from injuries (result)."],
+  ["Choose the best option: 'He is capable ______ greatness.'", ["of","for","to","with"], 0, "Capable of."],
+  ["Choose the best option: 'The students are fond ______ football.'", ["of","for","to","with"], 0, "Fond of."],
+  ["Choose the best option: 'He refrained ______ commenting.'", ["from","of","to","with"], 0, "Refrain from."],
+  ["Choose the best option: 'He abstained ______ alcohol.'", ["from","of","to","with"], 0, "Abstain from."],
+  ["Choose the best option: 'He insisted ______ his innocence.'", ["on","in","at","for"], 0, "Insist on."],
+  ["Choose the best option: 'She is proficient ______ French.'", ["in","on","at","for"], 0, "Proficient in."],
+  ["Choose the best option: 'He is notorious ______ cheating.'", ["for","of","to","with"], 0, "Notorious for."],
+  ["Choose the best option: 'He is susceptible ______ flattery.'", ["to","for","with","at"], 0, "Susceptible to."],
+  ["Choose the best option: 'The students complied ______ the rules.'", ["with","to","for","at"], 0, "Comply with."],
+  ["Choose the best option: 'The manager consented ______ the request.'", ["to","for","with","at"], 0, "Consent to."],
+  ["Choose the best option: 'He is allergic ______ peanuts.'", ["to","for","with","at"], 0, "Allergic to."],
+  ["Choose the best option: 'She is indebted ______ him.'", ["to","for","with","at"], 0, "Indebted to."],
+  ["Choose the best option: 'He was ignorant ______ the fact.'", ["of","for","to","with"], 0, "Ignorant of."],
+  ["Choose the best option: 'He is devoid ______ mercy.'", ["of","for","to","with"], 0, "Devoid of."],
+  ["Choose the best option: 'He is conversant ______ the issue.'", ["with","to","for","at"], 0, "Conversant with."],
+  ["Choose the best option: 'He is grateful ______ your help.'", ["for","of","to","with"], 0, "Grateful for."],
+  ["Choose the best option: 'He is exempt ______ the fee.'", ["from","of","to","with"], 0, "Exempt from."],
+  ["Choose the best option: 'The meeting was adjourned ______ Monday.'", ["to","for","at","on"], 0, "Adjourned to."],
+  ["Choose the best option: 'The judge sentenced him ______ five years.'", ["to","for","with","at"], 0, "Sentence to."],
+  ["Choose the best option: 'He was deprived ______ his rights.'", ["of","for","to","with"], 0, "Deprive of."],
+  ["Choose the best option: 'The students were barred ______ entering.'", ["from","of","to","with"], 0, "Bar from."],
+  ["Choose the best option: 'He was absorbed ______ his work.'", ["in","on","at","for"], 0, "Absorbed in."],
+  ["Choose the best option: 'He is engrossed ______ reading.'", ["in","on","at","for"], 0, "Engrossed in."],
+  ["Choose the best option: 'He is bent ______ revenge.'", ["on","in","at","for"], 0, "Bent on."],
+  ["Choose the best option: 'He is intent ______ winning.'", ["on","in","at","for"], 0, "Intent on."],
+  ["Choose the best option: 'She is indifferent ______ criticism.'", ["to","for","with","at"], 0, "Indifferent to."],
+  ["Choose the best option: 'He is immune ______ temptation.'", ["to","for","with","at"], 0, "Immune to."],
+  ["Choose the best option: 'He is eligible ______ admission.'", ["for","to","with","at"], 0, "Eligible for."],
+  ["Choose the best option: 'He is worthy ______ praise.'", ["of","for","to","with"], 0, "Worthy of."],
+  ["Choose the best option: 'He is conscious ______ his mistake.'", ["of","for","to","with"], 0, "Conscious of."],
+  ["Choose the best option: 'He is confident ______ success.'", ["of","for","to","with"], 0, "Confident of."],
+  ["Choose the best option: 'He is doubtful ______ the plan.'", ["about","for","to","with"], 0, "Doubtful about."],
+  ["Choose the best option: 'He is sceptical ______ the claim.'", ["about","for","to","with"], 0, "Sceptical about."],
+  ["Choose the best option: 'He is anxious ______ his results.'", ["about","for","to","with"], 0, "Anxious about."],
+  ["Choose the best option: 'He is eager ______ learn.'", ["to","for","with","at"], 0, "Eager to."],
+  ["Choose the best option: 'He is reluctant ______ speak.'", ["to","for","with","at"], 0, "Reluctant to."],
+  ["Choose the best option: 'He is disposed ______ help.'", ["to","for","with","at"], 0, "Disposed to."],
+  ["Choose the best option: 'He is apt ______ forget.'", ["to","for","with","at"], 0, "Apt to."],
+  ["Choose the best option: 'He is prone ______ mistakes.'", ["to","for","with","at"], 0, "Prone to."],
+  ["Choose the best option: 'He is liable ______ punishment.'", ["to","for","with","at"], 0, "Liable to."],
+  ["Choose the best option: 'He is subject ______ change.'", ["to","for","with","at"], 0, "Subject to."]
+];
+
+for(const item of extra){
+  questions.push({q:item[0], o:item[1], a:item[2], e:item[3]});
+}
+
+// Ensure 100 exactly
+if(questions.length > 100) questions.length = 100;
+while(questions.length < 100){
+  questions.push({
+    q:`(Bonus) Choose the best option: 'He ______ the lecture yesterday.'`,
+    o:["attend","attended","attends","has attend"],
+    a:1,
+    e:"Simple past for completed action: attended."
+  });
+}
+
+/* =========================
+   CBT Engine
+   ========================= */
+let idx = 0;
+let answers = new Array(questions.length).fill(null);
+let marked = new Array(questions.length).fill(false);
+let totalSeconds = 60*60;
+let timerInt = null;
+
+function loadDemo(){
+  document.getElementById("fullName").value = "JÜST FX";
+  document.getElementById("regNo").value = "LASUSTECH/100L";
+  document.getElementById("timeMin").value = 60;
+}
+
+function startExam(){
+  const name = document.getElementById("fullName").value.trim() || "Candidate";
+  const reg = document.getElementById("regNo").value.trim();
+  const timeMin = Math.max(10, Math.min(180, parseInt(document.getElementById("timeMin").value || "60")));
+  totalSeconds = timeMin * 60;
+
+  document.getElementById("candidateLine").textContent =
+    `Candidate: ${name}${reg ? " • " + reg : ""} • Duration: ${timeMin} min`;
+
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("examScreen").style.display = "block";
+
+  buildNav();
+  renderQ();
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt = setInterval(()=>{
+    totalSeconds--;
+    if(totalSeconds <= 0){
+      totalSeconds = 0;
+      updateTimer();
+      clearInterval(timerInt);
+      submitExam(true);
+      return;
+    }
+    updateTimer();
+  }, 1000);
+  updateTimer();
+}
+
+function updateTimer(){
+  const m = Math.floor(totalSeconds/60);
+  const s = totalSeconds%60;
+  document.getElementById("timeLeft").textContent =
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function buildNav(){
+  const nav = document.getElementById("navGrid");
+  nav.innerHTML = "";
+  for(let i=0;i<questions.length;i++){
+    const b = document.createElement("button");
+    b.className = "nbtn";
+    b.textContent = i+1;
+    b.onclick = ()=>{ idx=i; renderQ(); };
+    nav.appendChild(b);
+  }
+  updateNav();
+}
+
+function updateNav(){
+  const nav = document.getElementById("navGrid").children;
+  let ansCount=0, revCount=0;
+  for(let i=0;i<questions.length;i++){
+    const b = nav[i];
+    b.classList.remove("active","answered","review");
+    if(i===idx) b.classList.add("active");
+    if(answers[i]!==null){ b.classList.add("answered"); ansCount++; }
+    if(marked[i]){ b.classList.add("review"); revCount++; }
+  }
+  document.getElementById("answeredCount").textContent = ansCount;
+  document.getElementById("reviewCount").textContent = revCount;
+  document.getElementById("remainingCount").textContent = questions.length - ansCount;
+}
+
+function renderQ(){
+  const Q = questions[idx];
+  document.getElementById("qNo").textContent = `Q${idx+1}`;
+  document.getElementById("qText").textContent = Q.q;
+  document.getElementById("progressBadge").textContent = `${idx+1} / ${questions.length}`;
+
+  const optWrap = document.getElementById("options");
+  optWrap.innerHTML = "";
+
+  const letters = ["A","B","C","D"];
+  for(let i=0;i<4;i++){
+    const div = document.createElement("label");
+    div.className = "opt";
+    if(answers[idx]===i) div.classList.add("selected");
+    div.innerHTML = `
+      <input type="radio" name="opt" ${answers[idx]===i ? "checked":""}/>
+      <div class="key">${letters[i]}</div>
+      <div class="txt">${Q.o[i]}</div>
+    `;
+    div.onclick = ()=>{
+      answers[idx]=i;
+      renderQ();
+      updateNav();
+    };
+    optWrap.appendChild(div);
+  }
+  updateNav();
+}
+
+function prevQ(){ if(idx>0){ idx--; renderQ(); } }
+function nextQ(){ if(idx<questions.length-1){ idx++; renderQ(); } }
+
+function clearAnswer(){
+  answers[idx]=null;
+  renderQ();
+  updateNav();
+}
+
+function toggleReview(){
+  marked[idx]=!marked[idx];
+  updateNav();
+}
+
+function submitExam(auto=false){
+  const unanswered = answers.filter(x=>x===null).length;
+  if(!auto){
+    const ok = confirm(
+      `Submit CBT now?\n\nUnanswered: ${unanswered}\nMarked for review: ${marked.filter(Boolean).length}\n\nPress OK to submit.`
+    );
+    if(!ok) return;
+  }
+  clearInterval(timerInt);
+  showResult();
+}
+
+function showResult(){
+  document.getElementById("examScreen").style.display="none";
+  document.getElementById("resultScreen").style.display="block";
+
+  let correct=0;
+  for(let i=0;i<questions.length;i++){
+    if(answers[i]===questions[i].a) correct++;
+  }
+  const wrong = questions.length - correct;
+  const score = Math.round((correct/questions.length)*100);
+
+  document.getElementById("rTotal").textContent = questions.length;
+  document.getElementById("rCorrect").textContent = correct;
+  document.getElementById("rWrong").textContent = wrong;
+  document.getElementById("rScore").textContent = score + "%";
+  document.getElementById("rMarked").textContent = marked.filter(Boolean).length;
+
+  document.getElementById("resultLine").textContent =
+    `You scored ${correct} out of ${questions.length} (${score}%).`;
+
+  // Build correction list
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  for(let i=0;i<questions.length;i++){
+    const Q = questions[i];
+    const user = answers[i];
+    const userText = user===null ? "Not Answered" : Q.o[user];
+    const correctText = Q.o[Q.a];
+
+    const d = document.createElement("details");
+    d.innerHTML = `
+      <summary>Q${i+1} • ${user===Q.a ? "✅ Correct" : "❌ Wrong"}</summary>
+      <div class="ans">
+        <b>Question:</b> ${Q.q}<br/><br/>
+        <b>Your Answer:</b> ${userText}<br/>
+        <b>Correct Answer:</b> ${correctText}<br/><br/>
+        <b>Explanation:</b> ${Q.e}
+      </div>
+    `;
+    list.appendChild(d);
+  }
+}
+
+function showCorrections(){
+  const c = document.getElementById("corrections");
+  c.style.display = (c.style.display==="none") ? "block" : "none";
+}
+
+function restart(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
